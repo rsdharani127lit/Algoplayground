@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AlgoPlayground - Algorithm Visualizer</title>
+<style>
+body{font-family:"Segoe UI",sans-serif;background:#0f0f0f;color:#fff;text-align:center;margin:0;}
+header{background:linear-gradient(90deg,#00bcd4,#0077ff);padding:1em;font-size:1.6em;font-weight:bold;color:#000;}
+.controls{margin:20px;}
+button{background:#00bcd4;border:none;color:#000;padding:10px 15px;border-radius:6px;margin:5px;font-weight:bold;cursor:pointer;}
+#bars{display:flex;align-items:flex-end;justify-content:center;height:320px;margin:auto;width:90%;max-width:900px;}
+.bar{background:#00bcd4;margin:2px;flex:1;border-radius:3px;transition:height .2s;}
+.range{width:200px;}
+</style>
+</head>
+<body>
+<header>⚙️ AlgoPlayground – Sorting Visualizer</header>
+<div class="controls">
+  <button onclick="generate()">Generate Array</button>
+  <button onclick="bubbleSort()">Bubble Sort</button>
+  <label>Speed <input type="range" min="50" max="500" value="150" class="range" id="speed"></label>
+</div>
+<div id="bars"></div>
+
+<script>
+let arr=[],speed=150;
+const bars=document.getElementById("bars");
+document.getElementById("speed").oninput=e=>speed=e.target.value;
+
+function generate(){
+  arr=Array.from({length:25},()=>Math.floor(Math.random()*150)+20);
+  render();
+}
+function render(){
+  bars.innerHTML="";
+  arr.forEach(h=>{
+    const b=document.createElement("div");
+    b.className="bar";
+    b.style.height=h*2+"px";
+    bars.appendChild(b);
+  });
+}
+async function bubbleSort(){
+  const n=arr.length;
+  for(let i=0;i<n-1;i++){
+    for(let j=0;j<n-i-1;j++){
+      const barsEl=document.querySelectorAll(".bar");
+      barsEl[j].style.background="#ff5722";
+      barsEl[j+1].style.background="#ff5722";
+      if(arr[j]>arr[j+1]){
+        [arr[j],arr[j+1]]=[arr[j+1],arr[j]];
+        render();
+        await new Promise(r=>setTimeout(r,speed));
+      }
+      barsEl[j].style.background="#00bcd4";
+      barsEl[j+1].style.background="#00bcd4";
+    }
+  }
+}
+generate();
+</script>
+</body>
+</html>
